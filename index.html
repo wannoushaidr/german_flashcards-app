@@ -147,5 +147,11 @@
   <script src="sentences.js"></script>
   <script src="sent.js"></script>
   <script src="fill.js"></script>
+  <script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js');
+  }
+</script>
+
 </body>
 </html>
