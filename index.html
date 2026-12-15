@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>بطاقات الكلمات: المعنى ← الكلمة بالأداة</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>بطاقات الكلمات</h1>
+    <nav id="viewTabs" class="tabs" aria-label="الأقسام">
+      <button type="button" data-view="words" aria-pressed="true">الكلمات</button>
+      <button type="button" data-view="sent" aria-pressed="false">الجمل</button>
+      <button type="button" data-view="test" aria-pressed="false">الاختبارات</button>
+    </nav>
+    <div class="stats" aria-live="polite">
+      <span id="statTotal"></span><span id="statHard" class="st-hard"></span><span id="statKnown" class="st-known"></span>
+    </div>
+    <button id="btnPanel" class="panel-toggle" type="button" aria-expanded="false" aria-controls="panel">الإعدادات</button>
+  </header>
+  <div class="layout">
+    <aside id="panel" class="panel" aria-label="الإعدادات">
+      <section>
+        <h2>لغة المعنى على وجه البطاقة</h2>
+        <div class="seg" role="group" id="langGroup">
+          <button type="button" data-lang="ar" aria-pressed="true">العربية</button>
+          <button type="button" data-lang="en" aria-pressed="false">English</button>
+        </div>
+      </section>
+      <section id="dirSection">
+        <h2>الاتجاه (بطاقات ولعبة)</h2>
+        <div class="seg" role="group" id="dirGroup">
+          <button type="button" data-dir="toDe" aria-pressed="true">المعنى ← الكلمة الألمانية بالأداة</button>
+          <button type="button" data-dir="fromDe" aria-pressed="false">الكلمة الألمانية ← المعنى</button>
+        </div>
+      </section>
+      <section id="modeSection">
+        <h2>الوضع</h2>
+        <div class="seg" role="group" id="modeGroup">
+          <button type="button" data-mode="cards" aria-pressed="true">بطاقات</button>
+          <button type="button" data-mode="timed" aria-pressed="false">لعبة مؤقتة (اختيار من 4)</button>
+        </div>
+        <label class="field" id="secsField" hidden><span>مدة اللعبة</span>
+          <select id="timedSecs"><option value="30">30 ثانية</option><option value="60">60 ثانية</option><option value="90">90 ثانية</option><option value="120">120 ثانية</option><option value="180">180 ثانية</option><option value="300">300 ثانية</option></select>
+        </label>
+        <label class="field" id="countField" hidden><span>عدد الكلمات في اللعبة</span>
+          <select id="gameCount"><option value="10">10 كلمات</option><option value="20">20 كلمة</option><option value="30">30 كلمة</option><option value="50">50 كلمة</option><option value="0">كل الكلمات</option></select>
+        </label>
+      </section>
+      <section id="kindSection">
+        <h2>نوع الكلمة</h2>
+        <div class="seg" role="group" id="kindGroup">
+          <button type="button" data-kind="all" aria-pressed="true">الكل (أسماء وأفعال)</button>
+          <button type="button" data-kind="n" aria-pressed="false">أسماء فقط</button>
+          <button type="button" data-kind="v" aria-pressed="false">أفعال فقط</button>
+        </div>
+      </section>
+      <section id="catSection">
+        <h2>الجنس</h2>
+        <div class="chips" role="group" aria-label="الجنس" id="catGroup">
+          <button type="button" class="chip c-m" data-cat="m" aria-pressed="true"><i></i>مذكر <small>der</small></button>
+          <button type="button" class="chip c-f" data-cat="f" aria-pressed="true"><i></i>مؤنث <small>die</small></button>
+          <button type="button" class="chip c-n" data-cat="n" aria-pressed="true"><i></i>محايد <small>das</small></button>
+          <button type="button" class="chip c-p" data-cat="p" aria-pressed="true"><i></i>جمع فقط <small>die</small></button>
+        </div>
+      </section>
+      <section id="verbSection" class="wide" hidden>
+        <h2>فلاتر الأفعال</h2>
+        <h3 class="sub">ماذا أتدرّب عليه؟</h3>
+        <div class="seg" role="group" id="vformGroup">
+          <button type="button" data-vform="inf" aria-pressed="true">الفعل (المصدر)</button>
+          <button type="button" data-vform="praet" aria-pressed="false">الماضي Präteritum</button>
+          <button type="button" data-vform="perf" aria-pressed="false">الماضي Perfekt</button>
+        </div>
+        <h3 class="sub">نوع الفعل</h3>
+        <div class="chips" role="group" id="vregGroup">
+          <button type="button" class="chip vc" data-vreg="all" aria-pressed="true">كل الأفعال</button>
+          <button type="button" class="chip vc" data-vreg="irr" aria-pressed="false">شاذة فقط</button>
+          <button type="button" class="chip vc" data-vreg="reg" aria-pressed="false">منتظمة فقط</button>
+        </div>
+        <h3 class="sub">ارتباط الفعل بحرف الجر</h3>
+        <div class="seg" role="group" id="vptGroup">
+          <button type="button" data-vpt="all" aria-pressed="true">الكل (كل الحالات)</button>
+          <button type="button" data-vpt="1" aria-pressed="false">إجباري دائمًا مع حرف جر</button>
+          <button type="button" data-vpt="2" aria-pressed="false">إجباري عند إكمال الجملة</button>
+          <button type="button" data-vpt="3" aria-pressed="false">حسب المعنى (بلا حرف ثابت)</button>
+        </div>
+        <h3 class="sub">حرف جر محدّد (يمكن اختيار أكثر من حرف)</h3>
+        <div class="chips" role="group" id="vprepGroup"></div>
+        <h3 class="sub">الحالة بعد حرف الجر</h3>
+        <div class="chips" role="group" id="vcaseGroup">
+          <button type="button" class="chip vc" data-vcase="Akk" aria-pressed="false">Akkusativ</button>
+          <button type="button" class="chip vc" data-vcase="Dat" aria-pressed="false">Dativ</button>
+        </div>
+      </section>
+      <section class="wide">
+        <h2>المستوى والدروس</h2>
+        <div class="chips" role="group" aria-label="المستوى" id="levelGroup"></div>
+        <h3 class="sub">الدروس (اختر درسًا أو أكثر)</h3>
+        <div id="lessonGroup" class="lessons" role="group" aria-label="الدروس"></div>
+      </section>
+      <section class="wide">
+        <h3 class="sub">الحالة</h3>
+        <div class="chips" role="group" id="statusGroup">
+          <button type="button" class="chip c-hard" data-status="hard" aria-pressed="true"><i></i>لم أحفظها</button>
+          <button type="button" class="chip c-new" data-status="new" aria-pressed="true"><i></i>لم أراجعها</button>
+          <button type="button" class="chip c-known" data-status="known" aria-pressed="true"><i></i>عرفتها</button>
+        </div>
+        <div class="row">
+          <button id="btnShuffle" type="button" class="btn" aria-pressed="true">الخلط: تشغيل</button>
+          <button id="btnRestart" type="button" class="btn">ابدأ من جديد</button>
+          <button id="btnReset" type="button" class="btn ghost danger">مسح التقدّم</button>
+        </div>
+      </section>
+    </aside>
+    <main class="stage">
+      <div id="timerBox" class="timer" hidden><span id="timerNum"></span><span id="timerInfo"></span></div>
+      <div class="meta"><span id="posLabel"></span><div class="bar"><i id="barFill"></i></div></div>
+      <div class="card-wrap">
+        <div id="card" class="card" role="button" tabindex="0" aria-live="polite">
+          <div class="face front" id="front"></div>
+          <div class="face back" id="back"></div>
+        </div>
+        <div id="empty" class="empty" hidden></div>
+      </div>
+      <div class="controls">
+        <div id="quizBtns" class="quiz-btns opts" hidden role="group" aria-label="الخيارات"></div>
+        <div id="markBtns" class="mark-btns">
+          <button id="btnHard" type="button" class="mark hard">لم أحفظها <kbd>1</kbd></button>
+          <button id="btnKnown" type="button" class="mark known">عرفتها <kbd>2</kbd></button>
+        </div>
+        <button id="btnStop" type="button" class="btn ghost danger" hidden>إيقاف اللعبة</button>
+        <div class="nav">
+          <button id="btnPrev" type="button" class="btn ghost">السابق</button>
+          <button id="btnFlip" type="button" class="btn">اقلب البطاقة</button>
+          <button id="btnNext" type="button" class="btn ghost">التالي</button>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="words.js"></script>
+  <script src="verbs.js"></script>
+  <script src="en.js"></script>
+  <script src="endings.js"></script>
+  <script src="script.js"></script>
+  <script src="sentences.js"></script>
+  <script src="sent.js"></script>
+  <script src="fill.js"></script>
+</body>
+</html>
